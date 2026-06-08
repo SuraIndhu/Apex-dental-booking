@@ -1,0 +1,387 @@
+/* ==========================================================================
+   1. GLOBAL SITE RESET & BASE LAYOUT
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f8fafc;
+    color: #334155;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. NAVIGATION HEADER (Sticky, Dynamic & Multi-Page Ready)
+   ========================================================================== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 8%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: all 0.4s ease;
+}
+
+header.scrolled {
+    background-color: #ffffff;
+    padding: 16px 8%;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #000000; /* Clean Crisp Black */
+    transition: color 0.4s ease;
+}
+
+header.scrolled .logo {
+    color: #0284c7;
+}
+
+.logo span {
+    color: #000000;
+    font-weight: 400;
+    transition: color 0.4s ease;
+}
+
+header.scrolled .logo span {
+    color: #0ea5e9;
+}
+
+/* Navigation Links Styled to Blue Premium Aesthetic */
+nav a {
+    text-decoration: none;
+    color: #0ea5e9; /* Medical Blue Brand Tint */
+    margin-right: 32px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+header.scrolled nav a {
+    color: #0284c7; /* Solid Dark Contrast Blue for White Navbar */
+}
+
+nav a:hover, 
+header.scrolled nav a:hover {
+    color: #0369a1; /* Deep Navy Hue Hover Interaction */
+}
+
+.cta-btn {
+    background-color: #0ea5e9;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+header.scrolled .cta-btn {
+    background-color: #0284c7;
+}
+
+header.scrolled .cta-btn:hover {
+    background-color: #0369a1;
+}
+
+/* ==========================================================================
+   3. HERO LAYER (Black Copy Layout Over Light Overlay Gradient)
+   ========================================================================== */
+.hero-section {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-content h1 {
+    font-size: 52px;
+    color: #000000; /* Made Black */
+    line-height: 1.15;
+    margin-bottom: 24px;
+    text-shadow: none;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: #1e293b; /* Dark Reading Slate Black */
+    margin-bottom: 36px;
+    line-height: 1.6;
+}
+
+.hero-btn {
+    background-color: #0ea5e9;
+    color: white;
+    border: none;
+    padding: 16px 36px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4);
+    transition: all 0.3s ease;
+}
+
+.hero-btn:hover {
+    background-color: #0284c7;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   4. ABOUT & SERVICES INTERFACE SECTIONS
+   ========================================================================== */
+.about-section {
+    padding: 100px 8%;
+    background-color: #ffffff;
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    object-fit: cover;
+    max-height: 450px;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h2 {
+    font-size: 36px;
+    color: #0f172a;
+    margin-bottom: 24px;
+}
+
+.about-text p {
+    font-size: 16px;
+    color: #475569;
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+.services-section {
+    padding: 100px 8%;
+}
+
+.services-section h2 {
+    font-size: 36px;
+    color: #0f172a;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.service-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1);
+}
+
+.card-img-box {
+    height: 240px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.card-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-text-box {
+    padding: 24px 32px 36px 32px;
+}
+
+.card-text-box h3 {
+    font-size: 22px;
+    color: #0f172a;
+    margin-bottom: 12px;
+}
+
+.card-text-box p {
+    color: #64748b;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+/* ==========================================================================
+   5. INTERACTIVE APPOINTMENT FORM DIALOG BOX (MODAL)
+   ========================================================================== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background-color: #ffffff;
+    padding: 44px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 480px;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    animation: popIn 0.3s ease-out;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.btn-close {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    font-size: 32px;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn-close:hover {
+    color: #1e293b;
+}
+
+.modal-content h3 {
+    font-size: 24px;
+    color: #0f172a;
+    margin-bottom: 6px;
+}
+
+.modal-subtext {
+    font-size: 14px;
+    color: #475569;
+    margin-bottom: 28px;
+}
+
+/* Unified Styling for Input Fields and Dropdown Options Selectors */
+#appointmentForm input,
+#appointmentForm select {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background-color: #ffffff;
+    color: #334155;
+    transition: all 0.2s ease;
+}
+
+#appointmentForm select {
+    cursor: pointer;
+}
+
+#appointmentForm input:focus,
+#appointmentForm select:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.12);
+}
+
+/* Styling Grayed-out Disabled Booking Option Slots */
+#appointmentForm select option:disabled {
+    color: #94a3b8;
+    background-color: #f1f5f9;
+}
+
+.submit-btn {
+    width: 100%;
+    background-color: #0284c7;
+    color: white;
+    border: none;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    margin-top: 8px;
+}
+
+.submit-btn:hover {
+    background-color: #0369a1;
+}
+
+/* ==========================================================================
+   6. RESPONSIVE COMPACT MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 968px) {
+    header { padding: 20px 5%; }
+    .hero-content h1 { font-size: 40px; }
+    .about-container { flex-direction: column; gap: 40px; }
+    .services-grid { grid-template-columns: 1fr; }
+}
+#customPopup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 9999;
+    text-align: center;
+    border: 3px solid; /* Color is set dynamically in JS */
+    min-width: 300px;
+}
+#customPopup h3 { margin-top: 0; color: #333; }

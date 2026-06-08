@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Apex Dental Care</title>
+    
+    <!-- EmailJS Integration -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+       (function(){ emailjs.init("xgvZ5VQN5-CGlTmrI"); })();
+    </script>
+
+    <!-- Firebase Integration -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script>
+      // Live Firebase Configuration Credentials
+      const firebaseConfig = {
+        apiKey: "AIzaSyBJyqf5vkrzo1Y0qftv4YkT3hUCFPBOe9A",
+        authDomain: "apexdental-d8481.firebaseapp.com",
+        projectId: "apexdental-d8481",
+        storageBucket: "apexdental-d8481.firebasestorage.app",
+        messagingSenderId: "751716177176",
+        appId: "1:751716177176:web:f149bbe0579a75b6f7ba6d",
+        measurementId: "G-E5NX5ESMGB"
+      };
+      
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.firestore();
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- STATIC NAV HEADER FOR STANDALONE SUBPAGES -->
+    <header id="navbar" class="scrolled">
+        <div class="logo">🦷 Apex<span>Dental</span></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <button class="cta-btn btn-open">Book Appointment</button>
+        </nav>
+    </header>
+
+    <!-- ABOUT SECTION WORKSPACE -->
+    <section class="about-section" style="padding-top: 160px;">
+        <div class="about-container">
+            <div class="about-image">
+                <img src="images/dentist.jpg" alt="Our Lead Dentist Specialist">
+            </div>
+            <div class="about-text">
+                <h2>Meet Our Lead Dental Specialist</h2>
+                <p>At ApexDental, we believe a beautiful smile starts with healthy foundations. Our clinic blends advanced clinical technologies with a highly gentle approach to dental health care.</p>
+                <p>With over a decade of clinical experience, our dedicated medical team ensures every checkup, root canal, or cosmetic adjustment is entirely stress-free and seamless.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- POPUP BOOKING FORM OVERLAY (MODAL) -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="btn-close">&times;</span>
+            <h3>Request an Appointment</h3>
+            <p class="modal-subtext">Fill out your preferred slot information below.</p>
+            
+            <form id="appointmentForm">
+                <input type="text" id="userName" placeholder="Your Full Name" required>
+                <input type="email" id="userEmail" placeholder="Your Email Address" required>
+                <input type="date" id="bookingDate" required>
+                
+                <select id="bookingSlot" required>
+                    <option value="" disabled selected>Select an Appointment Time Slot</option>
+                    <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
+                    <option value="11:00 AM - 12:00 PM">11:00 AM - 12:00 PM</option>
+                    <option value="02:00 PM - 03:00 PM">02:00 PM - 03:00 PM</option>
+                    <option value="03:00 PM - 04:00 PM">03:00 PM - 04:00 PM</option>
+                </select>
+                
+                <button type="submit" class="submit-btn">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

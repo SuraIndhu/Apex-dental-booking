@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Apex Dental Care</title>
+    
+    <!-- EmailJS Integration -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+       (function(){ emailjs.init("xgvZ5VQN5-CGlTmrI"); })();
+    </script>
+
+    <!-- Firebase Integration -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script>
+      // Live Firebase Configuration Credentials
+      const firebaseConfig = {
+        apiKey: "AIzaSyBJyqf5vkrzo1Y0qftv4YkT3hUCFPBOe9A",
+        authDomain: "apexdental-d8481.firebaseapp.com",
+        projectId: "apexdental-d8481",
+        storageBucket: "apexdental-d8481.firebasestorage.app",
+        messagingSenderId: "751716177176",
+        appId: "1:751716177176:web:f149bbe0579a75b6f7ba6d",
+        measurementId: "G-E5NX5ESMGB"
+      };
+      
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.firestore();
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- STATIC NAV HEADER -->
+    <header id="navbar" class="scrolled">
+        <div class="logo">🦷 Apex<span>Dental</span></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <button class="cta-btn btn-open">Book Appointment</button>
+        </nav>
+    </header>
+
+    <!-- SERVICES PORTFOLIO DOCK -->
+    <section class="services-section" style="padding-top: 160px;">
+        <h2>Our Specialized Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="card-img-box">
+                    <img src="images/service1.jpg" alt="Root Canal Treatment">
+                </div>
+                <div class="card-text-box">
+                    <h3>Root Canal Therapy</h3>
+                    <p>Advanced, micro-endodontic procedures focused on saving your natural teeth and relieving deep root nerve pain safely.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="card-img-box">
+                    <img src="images/service2.jpg" alt="Teeth Whitening Procedure">
+                </div>
+                <div class="card-text-box">
+                    <h3>Teeth Whitening & Aesthetics</h3>
+                    <p>Safe, laser-activated cosmetic whitening configurations built to brighten your enamel shade with zero post-op sensitivity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POPUP BOOKING FORM OVERLAY (MODAL) -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="btn-close">&times;</span>
+            <h3>Request an Appointment</h3>
+            <p class="modal-subtext">Fill out your preferred slot information below.</p>
+            
+            <form id="appointmentForm">
+                <input type="text" id="userName" placeholder="Your Full Name" required>
+                <input type="email" id="userEmail" placeholder="Your Email Address" required>
+                <input type="date" id="bookingDate" required>
+                
+                <select id="bookingSlot" required>
+                    <option value="" disabled selected>Select an Appointment Time Slot</option>
+                    <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
+                    <option value="11:00 AM - 12:00 PM">11:00 AM - 12:00 PM</option>
+                    <option value="02:00 PM - 03:00 PM">02:00 PM - 03:00 PM</option>
+                    <option value="03:00 PM - 04:00 PM">03:00 PM - 04:00 PM</option>
+                </select>
+                
+                <button type="submit" class="submit-btn">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

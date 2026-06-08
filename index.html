@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Apex Dental Care</title>
+    
+    <!-- EmailJS Integration -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+       (function(){ emailjs.init("xgvZ5VQN5-CGlTmrI"); })();
+    </script>
+
+    <!-- 2. Firebase SDK App & Firestore Modules (Free Tier) -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script>
+      // Live Firebase Configuration Credentials
+      const firebaseConfig = {
+        apiKey: "AIzaSyBJyqf5vkrzo1Y0qftv4YkT3hUCFPBOe9A",
+        authDomain: "apexdental-d8481.firebaseapp.com",
+        projectId: "apexdental-d8481",
+        storageBucket: "apexdental-d8481.firebasestorage.app",
+        messagingSenderId: "751716177176",
+        appId: "1:751716177176:web:f149bbe0579a75b6f7ba6d",
+        measurementId: "G-E5NX5ESMGB"
+      };
+      
+      // Initialize Firebase connections
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.firestore();
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- STICKY NAVIGATION HEADER -->
+    <header id="navbar">
+        <div class="logo">🦷 Apex<span>Dental</span></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <button class="cta-btn btn-open">Book Appointment</button>
+        </nav>
+    </header>
+
+    <!-- HERO GRAPHIC SECTION -->
+    <section id="hero" class="hero-section" style="background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.4)), url('images/hero.jpg');">
+        <div class="hero-content">
+            <h1>Complete Dental Care For Your Family</h1>
+            <p>Experience world-class, painless dental treatments from experienced specialists right in your neighborhood.</p>
+            <button class="hero-btn btn-open">Schedule Your Visit</button>
+        </div>
+    </section>
+
+    <!-- POPUP BOOKING FORM OVERLAY (MODAL) -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="btn-close">&times;</span>
+            <h3>Request an Appointment</h3>
+            <p class="modal-subtext">Fill out your preferred slot information below.</p>
+            
+            <form id="appointmentForm">
+                <input type="text" id="userName" placeholder="Your Full Name" required>
+                <input type="email" id="userEmail" placeholder="Your Email Address" required>
+                <input type="date" id="bookingDate" required>
+                
+                <!-- Time Slot Dynamic Select Menu Container -->
+                <select id="bookingSlot" required>
+                    <option value="" disabled selected>Select an Appointment Time Slot</option>
+                    <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
+                    <option value="11:00 AM - 12:00 PM">11:00 AM - 12:00 PM</option>
+                    <option value="02:00 PM - 03:00 PM">02:00 PM - 03:00 PM</option>
+                    <option value="03:00 PM - 04:00 PM">03:00 PM - 04:00 PM</option>
+                </select>
+                
+                <button type="submit" class="submit-btn">Submit Request</button>
+            </form>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
