@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // ==========================
     // EMAILJS INITIALIZATION
     // ==========================
-    emailjs.init(EMAIL_CONFIG.publicKey);
+    emailjs.init("xgvZ5VQN5-CGlTmrI");
 
     // ==========================
     // SELECTORS
@@ -130,8 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     // EMAILJS
                     // ==========================
                     return emailjs.send(
-                        EMAIL_CONFIG.serviceId,
-                        EMAIL_CONFIG.templateId,
+                        "service_q79yshq", "template_13f0nud",
                         emailParams
                     );
                 })
